@@ -36,7 +36,7 @@ export function ResumeCTA() {
 
           <a
             href={siteConfig.resumePdf}
-            download="resume-nagaraj-k.pdf"
+            download="Nagaraj Resume.pdf"
             className="inline-flex items-center space-x-2 font-sans text-sm font-semibold px-6 py-3.5 rounded-full bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all shadow-2xs active:scale-98"
           >
             <span>Download Resume</span>
