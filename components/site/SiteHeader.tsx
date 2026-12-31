@@ -21,7 +21,7 @@ export function SiteHeader() {
           </svg>
           <span className="leading-tight whitespace-nowrap">
             <span className="block font-semibold">{siteConfig.name}</span>
-            <span className="text-sm text-mist">{siteConfig.title}</span>
+            <span className="text-sm text-mist max-[24rem]:hidden">{siteConfig.title}</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden rounded-full border border-white/15 bg-abyss/40 px-3 backdrop-blur-md lg:block">

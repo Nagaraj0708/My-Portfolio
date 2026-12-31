@@ -9,7 +9,7 @@ const links = [
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-abyss text-mist">
-      <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-4 border-t border-mist/20 py-9 pr-24">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-4 border-t border-mist/20 py-9 pr-28">
         <p>Nagaraj K, Chennai</p>
         <ul className="flex gap-7">
           {links.map((link) => (

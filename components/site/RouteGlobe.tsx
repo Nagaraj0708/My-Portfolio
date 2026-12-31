@@ -36,6 +36,8 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
     const font = getComputedStyle(canvas).fontFamily;
     let width = 0;
     let height = 0;
+    /** Marks grow with the desktop type scale, so they match on large monitors. */
+    let mark = 1;
     let request = 0;
     let visible = false;
 
@@ -75,7 +77,7 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
       ctx.beginPath();
       ctx.arc(cx, cy, radius, Math.PI * 1.15, Math.PI * 1.85);
       ctx.strokeStyle = "rgba(214,250,255,0.85)";
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.5 * mark;
       ctx.stroke();
 
       for (const point of GRID) {
@@ -84,7 +86,7 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
         const wave = still ? 0.5 : 0.5 + 0.5 * Math.sin(time / 900 + point[0] * 0.35 + point[1] * 0.22);
         ctx.globalAlpha = 0.2 + wave * 0.38;
         ctx.fillStyle = "#7fd3de";
-        const size = 1 + wave * 0.9;
+        const size = (1 + wave * 0.9) * mark;
         ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
       }
       ctx.globalAlpha = 1;
@@ -102,9 +104,9 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
             else ctx.moveTo(p.x, p.y);
           }
         };
-        ctx.setLineDash([2, 7]);
+        ctx.setLineDash([2 * mark, 7 * mark]);
         ctx.strokeStyle = "rgba(169,196,201,0.4)";
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = 1.25 * mark;
         line(1);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -112,7 +114,7 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
         const done = Math.min(1, Math.max(0, flown - leg));
         if (!done) return;
         for (const [w, color] of [[11, "rgba(236,194,106,0.13)"], [5, "rgba(236,194,106,0.3)"], [2.25, "#ffdf9a"]] as const) {
-          ctx.lineWidth = w;
+          ctx.lineWidth = w * mark;
           ctx.strokeStyle = color;
           ctx.lineCap = "round";
           line(done);
@@ -126,6 +128,7 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
           ctx.save();
           ctx.translate(nose.x, nose.y);
           ctx.rotate(Math.atan2(ahead.y - back.y, ahead.x - back.x));
+          ctx.scale(mark, mark);
           ctx.fillStyle = "white";
           ctx.shadowColor = "#ffdf9a";
           ctx.shadowBlur = 22;
@@ -134,7 +137,7 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
         }
       });
 
-      ctx.font = `600 ${small ? 14 : 16}px ${font}`;
+      ctx.font = `600 ${(small ? 14 : 16) * mark}px ${font}`;
       ctx.textBaseline = "middle";
       CITIES.forEach((city, index) => {
         const p = project(city.at);
@@ -142,18 +145,18 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
         const pulse = still ? 0.4 : (time / 1800 + index * 0.33) % 1;
         if (reached) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 6 + pulse * 20, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, (6 + pulse * 20) * mark, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(236,194,106,${(1 - pulse) * 0.8})`;
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 5 * mark, 0, Math.PI * 2);
         ctx.fillStyle = reached ? "#ecc26a" : "#a9c4c9";
         ctx.fill();
         ctx.fillStyle = "white";
         ctx.textAlign = city.side > 0 ? "left" : "right";
-        ctx.fillText(city.name, p.x + city.side * 18, p.y);
+        ctx.fillText(city.name, p.x + city.side * 18 * mark, p.y);
       });
 
       if (visible && !still) request = requestAnimationFrame(draw);
@@ -163,6 +166,7 @@ export function RouteGlobe({ state }: { state: RefObject<RouteState> }) {
       const ratio = Math.min(window.devicePixelRatio, 2);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
+      mark = window.innerWidth >= 1024 ? Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 12.8) : 1;
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);

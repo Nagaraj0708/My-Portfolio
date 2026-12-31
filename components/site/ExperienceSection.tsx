@@ -44,7 +44,7 @@ export function ExperienceSection() {
   );
 
   return (
-    <section id="record" ref={root}>
+    <section id="record" ref={root} className="overflow-x-clip">
       <div className="shell py-24 lg:py-36">
         <div className="grid gap-x-20 gap-y-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="lg:sticky lg:top-24 lg:self-start">
