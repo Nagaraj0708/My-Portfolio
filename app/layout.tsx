@@ -1,20 +1,16 @@
-import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Mona_Sans } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
-import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const monaSans = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+export const viewport: Viewport = { themeColor: "#03171e" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -81,7 +77,7 @@ export default function RootLayout({
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
-    sameAs: [siteConfig.linkedin],
+    sameAs: [siteConfig.linkedin, siteConfig.github],
     knowsAbout: [
       "Angular",
       "TypeScript",
@@ -99,7 +95,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} scroll-smooth h-full antialiased`}
+      className={monaSans.variable}
     >
       <head>
         <script
@@ -107,9 +103,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-bg text-text-primary selection:bg-accent selection:text-white transition-colors duration-300">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

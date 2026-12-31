@@ -1,11 +1,11 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
-import { projectsData } from "@/data/projects";
+import { work } from "@/data/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
 
-  const routes = ["", "/work", "/skills", "/about", "/contact"].map(
+  const routes = [""].map(
     (route) => ({
       url: `${baseUrl}${route}`,
       lastModified: new Date(),
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const projectUrls = projectsData.map((project) => ({
+  const projectUrls = work.map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
