@@ -24,33 +24,56 @@ export interface WorkItem {
  */
 export const work: readonly WorkItem[] = [
   {
-    slug: "popcorn-company",
-    title: "Popcorn & Company",
-    summary: "A gourmet popcorn shop with coupons, category filters and build-your-own gift boxes.",
-    dates: "Nov – Dec 2025",
-    stack: ["Angular", "TypeScript", "RxJS", "CSS"],
+    slug: "spectrum-sports",
+    title: "Spectrum Sports",
+    summary: "A Chennai cricket ground and gear shop where teams check free slots and request a match on WhatsApp.",
+    dates: "Dec 2026",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Supabase"],
     problem:
-      "Festive promotions change the price of a basket while people are still filling it. The total, the discount and the cart all have to agree at every step.",
+      "A 20-over match and a 50-over match need very different lengths of time on the same pitch. Teams needed to see which start times were free, and what each would cost, before messaging the ground.",
     built: [
-      "Coupon validation at checkout, with the total updating as the basket changes",
-      "Catalogue filtering by category",
-      "Gift box curation",
-      "A cart and order summary driven by one RxJS stream",
+      "Slot booking for 20, 25 and 50 over matches, with prices and availability by date",
+      "Booking requests over WhatsApp",
+      "A shop for cricket gear",
+      "Match listings that link to CricHeroes scorecards",
+      "Pages for bat care, jersey printing and trophies, plus a ground gallery",
     ],
     decisions: [
-      "Cart state lives in a BehaviorSubject, so prices, discounts and item counts all read from the same source.",
-      "Routes load lazily to keep the first visit light.",
-      "Brand colours are CSS variables, so a festive theme is a change of values rather than of components.",
+      "Format comes first, then date, then start time, so teams only see times that fit their match.",
+      "Nothing is charged online. A slot is held as requested until the owner confirms it on WhatsApp.",
+      "Today's open slots, the latest match and a shop item sit in the first screen, one tap from the detail.",
+    ],
+    visual: { type: "capture", finished: "/work/spectrum.webp", drawing: "/work/spectrum-drawing.webp" },
+    liveUrl: "https://spectrum-sports.vercel.app/",
+  },
+  {
+    slug: "popcorn-company",
+    title: "Popcorn & Company",
+    summary: "A popcorn shop that delivers to your cinema seat, or sends sealed tins and gift boxes home.",
+    dates: "Nov – Dec 2025",
+    stack: ["Angular", "TypeScript", "RxJS", "GSAP", "CSS"],
+    problem:
+      "Someone in a cinema wants hot popcorn before the film starts. Someone at home wants a tin or a gift. One shop has to serve both, with different menus and delivery charges and a total that is always right.",
+    built: [
+      "A cinema menu for ordering to a screen and seat",
+      "Gourmet tins for home delivery",
+      "Gift boxes, with a card message and ribbon the customer chooses",
+      "A bag that handles the coupon, member discount, GST and delivery",
+      "Guest checkout, and order tracking by order or mobile number",
+    ],
+    decisions: [
+      "The first screen asks one question: order to my seat, or shop tins. Each answer leads to its own menu.",
+      "Cart state lives in a BehaviorSubject and is saved on the device, so a refresh doesn't empty the bag.",
+      "GSAP drives the scroll animation, and the page respects the reduced-motion setting.",
     ],
     visual: { type: "capture", finished: "/work/popcorn.webp", drawing: "/work/popcorn-drawing.webp" },
     liveUrl: "https://popcorn-mocha.vercel.app/",
     code: {
-      caption: "The coupon rule: 20% off orders of ₹350 or more.",
-      source: `applyCoupon(code: string, subtotal: number): number {
-  if (code.toUpperCase() === 'POPCORN20' && subtotal >= 350) {
-    return subtotal * 0.8;
-  }
-  return subtotal;
+      caption: "The discount rule, simplified: the coupon takes 20% off orders of ₹350 or more and replaces the 10% member discount.",
+      source: `function discount(subtotal: number, promo: boolean, member: boolean): number {
+  if (promo && subtotal >= 350) return subtotal * 0.2;
+  if (member) return subtotal * 0.1;
+  return 0;
 }`,
     },
   },
