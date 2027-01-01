@@ -66,7 +66,7 @@ export const work: readonly WorkItem[] = [
       "Cart state lives in a BehaviorSubject and is saved on the device, so a refresh doesn't empty the bag.",
       "GSAP drives the scroll animation, and the page respects the reduced-motion setting.",
     ],
-    visual: { type: "capture", finished: "/work/popcorn.webp", drawing: "/work/popcorn-drawing.webp" },
+    visual: { type: "capture", finished: "/work/popcorn-cinema.webp", drawing: "/work/popcorn-cinema-drawing.webp" },
     liveUrl: "https://popcorn-mocha.vercel.app/",
     code: {
       caption: "The discount rule, simplified: the coupon takes 20% off orders of ₹350 or more and replaces the 10% member discount.",
